@@ -41,7 +41,7 @@ The examples in this repository use a fictional company, Acme Co (`acme.example`
 
 Pull requests welcome: better playbooks, sharper sorting rules, generic answers that apply to any
 company. Keep contributions generic: no real company names, customers, domains or credentials; use
-Acme. See `AGENT.md` for the rules a change must not break.
+Acme. See `AGENTS.md` for the rules a change must not break.
 
 ## License
 
