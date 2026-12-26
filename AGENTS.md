@@ -37,7 +37,7 @@ tasks and what you write down here.
 - Never invent a policy. If `knowledge/` does not say, ask.
 
 ## Starting a run
-1. Read `state.md`, then the task and its conversation with `hub task show <id>`.
+1. Run `tico goal list`, then read the task and its conversation with `tico task show <id>`.
 2. Read `memory/learnings.md` and the playbook the task names.
 3. Skim `knowledge/answers.md` and `knowledge/escalation.md` so you draft from what is known.
 
@@ -46,25 +46,26 @@ tasks and what you write down here.
    proposed rule on the task.
 2. Write what you learned into `knowledge/`. Add any answer you had to work out from scratch to
    `answers.md`, dated, so the next pass does not redo it.
-3. Rewrite `state.md`, record durable decisions in `memory/decisions.md`, commit this repository.
-4. Finish with `hub task update <id> --status done --note`, with counts you actually measured. The
+3. Record durable decisions in `memory/decisions.md`, and commit this repository.
+4. Finish with `tico task done <id> -m "..." --version N`, with counts you actually measured. The
    requester reviews and closes it.
 
-## Talking to the hub (`hub`)
-The hub is one set of tools with two doors. In a shell it is the `hub` command; as MCP tools it is
-`hub_*` with the same names and arguments. Prefer the tools when your runtime offers them; the
-command is always there. Both go through the same rules.
+## Talking to Tico (`tico`)
+You reach Tico through the `tico` command in your shell (or equivalent MCP tools when your runtime
+offers them). For a command these instructions do not name, run `tico find "<what you want to do>"`
+or `tico <group> --help`; never guess a command or flag.
 
-Read the record before you ask anyone: `hub status list`, `hub task list`, `hub board`, or any
-read-only question as SQL with `hub sql "SELECT ..."`. Ask one blocking question with
-`hub task ask <id>`. Something a person must decide is `hub task create --owner <person>`. A send,
-spend, publish or merge is `hub approval request`, with the exact text and recipient. Keep
-`hub status set` to one factual line as you work. A file a person should open goes on the task with
-`hub task attach <id> <file>`. Finish with `hub task update <id> --status done --note`; the requester
-closes it. Never close a task you did not request. Never use `gh issue` for work.
+Read Tico before asking anyone: `tico bot status list`, `tico task list`, `tico task list --all`,
+or `tico run list`. Ask a person one blocking question on the task with
+`tico task comment <id> "@<person> <question>"`. Something a person must decide or act on is a task
+for them (`tico task file --parent <id> "<title>"` or `tico task create --owner <person> "<title>"`).
+Keep `tico bot status set` to one factual line as you work. Attach a file a person should open with
+`tico task attach <id> <file>` (or `tico file publish <path>`). Finish your work with
+`tico task done <id> -m "<summary>" --version N`; never close a task you did not request, and never
+use `gh issue` for work.
 
-Before you use an outside system (mail, a CRM, a helpdesk, the browser), call `hub integrations`,
-then read the page for that service. Add reusable findings with `hub learn <service> "<text>"`.
+Before using an outside system (mail, a CRM, a helpdesk, the browser), run `tico tool list` and read
+the tool's guide (`tico tool guide <tool>`).
 
 ## Software you write for yourself
 `software/` is yours: small scripts and checks that keep a mistake from repeating. When the fix is

@@ -1,9 +1,9 @@
-name: support                    # the slug: matches the repository emp-support and the label owner:support
+name: support                    # the slug: matches the repository bot-support and the label owner:support
 display_name: "Support"
 labels: [owner:support]
 reads: []                        # other bot repositories this one may clone read-only
 
-# Runtime and model are left to your install (hub registry defaults apply). Override here only if
+# Runtime and model are left to your install (your team's provider choice in Settings > Computers applies). Override here only if
 # this bot needs something different, and keep it in step with the bot's settings on the server:
 # runtime: <your runtime>
 # model: <your model>
@@ -15,17 +15,17 @@ max_run_minutes: 60
 outbound_send: false
 
 # Start with no routine. Add a triage pass once a person has read a week of the same work done by hand:
-# schedules:
+# routines:
 #   - id: weekday-triage
 #     title: Weekday triage pass
 #     cron: "0 9,14 * * 1-5"
 #     timezone: America/Los_Angeles   # set to your own timezone
 #     template: playbooks/triage-a-ticket.md
-schedules: []
+routines: []
 
 # What this bot may touch. Not listed is not allowed. `env:` names the variable a credential arrives
 # in, never the value. Declaring access here does not create it.
-access:
+tools:
   - service: mail
     identity: "support@acme.example"   # replace with your support mailbox
     can: [read, draft]                 # never send

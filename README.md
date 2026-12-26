@@ -1,6 +1,6 @@
 # example-support
 
-An example [Tico](https://tico.team) bot that triages a support queue. It reads new tickets or
+An example [Tico](https://tico.dev) bot that triages a support queue. It reads new tickets or
 support mail, works out what each one is, drafts the reply, and routes what needs a person to the
 person who owns it. It never answers a customer itself. Good looks like a draft a person sends with
 one edit, and a queue where nothing sits unread.
@@ -20,13 +20,13 @@ The examples in this repository use a fictional company, Acme Co (`acme.example`
 
 ## Add it to a Tico install
 
-1. Create your own copy of this repository as `<your-org>/emp-support` (use the template button or
+1. Create your own copy of this repository as `<your-org>/bot-support` (use the template button or
    `gh repo create --template ticoteam/example-support`).
 2. Replace Acme details in `knowledge/company.md` and `knowledge/escalation.md`.
-3. Tell BotOps: "set up a support bot from `<your-org>/emp-support`". It registers the bot, seeds
-   routines, and runs `hub bot check support`. The bot stays `planned` until you activate it.
+3. Tell Agent Ops: "set up a support bot from `<your-org>/bot-support`". It registers the bot, seeds
+   routines, and runs `tico bot check support`. The bot stays `planned` until you activate it.
 4. Put the credential for your helpdesk or mailbox on the machine that runs the bot, under the
-   variable name declared in `employee.yaml`. Declaring access does not create it.
+   variable name declared in `bot.yaml`. Declaring a tool does not grant its credential; store and grant the credential in Tico.
 
 ## Customize
 
@@ -34,7 +34,7 @@ The examples in this repository use a fictional company, Acme Co (`acme.example`
   better; keep each answer dated and confirmed by a person.
 - `knowledge/escalation.md`: what must reach a person immediately, and who.
 - `knowledge/known-issues.md`: what is broken often enough that the answer is always the same.
-- `employee.yaml`: runtime and model (left to your install), access, and an optional schedule once
+- `bot.yaml`: runtime and model (left to your install), declared tools, and an optional automation once
   you have read a week of hand-run passes.
 
 ## Contributing

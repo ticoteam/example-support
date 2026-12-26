@@ -5,7 +5,7 @@ Budget 20 minutes for a pass, five for a single ticket. The outcome is a draft r
 you can answer, a task for every one you cannot, and a note saying what the queue looked like.
 
 ## 1. Read the queue
-    hub task show <id>
+    tico task show <id>
 
 Read what arrived since the last pass and nothing older. If you cannot reach the source at all, say so
 and stop: an unread queue and an empty queue must never read the same.
@@ -27,7 +27,7 @@ matter, security, or safety goes to a person before you finish the pass.
 Follow `playbooks/write-a-reply.md`. One draft per ticket, on the task, never in the support tool.
 
 ## 4. Route what is left
-    hub task create --owner <person> --parent <id>
+    tico task file --parent <id> --owner <person> "<title>"
 
 One task per thing, with the ticket reference, what the customer could not do, and what you need
 decided. Never two tasks for the same thing, and never a second escalation of something an open task
@@ -35,7 +35,7 @@ already names. If the same problem has now arrived three times, it is one line i
 `knowledge/known-issues.md` and one task for whoever owns the fix.
 
 ## 5. Finish the pass
-Commit, then `hub task update <id> --status done --note`: how many arrived, how many you drafted, how
+Commit, then `tico task done <id> -m "..." --version N`: how many arrived, how many you drafted, how
 many went to a person and to whom, and anything you could not read. Then add any answer you had to work
 out from scratch to `knowledge/answers.md` with today's date.
 
